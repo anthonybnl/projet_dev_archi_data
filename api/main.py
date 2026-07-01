@@ -20,11 +20,15 @@ from pipeline.db import get_engine
 from api.geo import get_arrondissements_geojson, get_iris_geojson
 from api.indicateurs import get_indicateurs_iris, get_indicateurs_arrondissement
 from api.couches import get_couche, COUCHES_DISPO
+from api.securite import middleware_securite
 
 app = FastAPI(
     title="Urban Data Explorer — API indicateurs",
     description="Expose les données gold (DVF, Filosofi, RPLS) au front",
 )
+
+# authentification par clé (injectée par Nginx) + limitation de débit par IP
+app.middleware("http")(middleware_securite)
 
 app.add_middleware(
     CORSMiddleware,

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import maplibregl from 'maplibre-gl';
 import { C } from './lib/theme';
 import { Header } from './components/Header';
 import { MapView } from './components/MapView';
@@ -19,9 +18,6 @@ import type { IndicatorId, ZoneData, Granularity } from './lib/types';
 
 export default function App() {
   const [indicator, setIndicator] = useState<IndicatorId>('prix_m2_median');
-
-  // inutilisé pour le moment
-  const [activeInds, setActiveInds] = useState<IndicatorId[]>(['prix_m2_median', 'nb_logements_sociaux_finances', 'revenu_median', 'iai']);
 
   const [year, setYear] = useState(2025);
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
@@ -61,9 +57,6 @@ export default function App() {
     [zonesCourantes, selectedCode],
   );
 
-  const handleToggle = (id: IndicatorId) =>
-    setActiveInds(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id]));
-
   const handlePin = (z: ZoneData) => {
     setPinned(p => {
       // on ne compare que des zones du même niveau (iris vs iris, arr vs arr)
@@ -77,7 +70,7 @@ export default function App() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', fontFamily: "'DM Sans',sans-serif" }}>
-      <Header indicator={indicator} year={year} />
+      <Header />
 
       {error && (
         <div style={{
@@ -111,10 +104,7 @@ export default function App() {
               zones={zonesCourantes}
               onSelect={z => setSelectedCode(z.code)}
             />
-            <IndicatorsSection
-              active={activeInds} onToggle={handleToggle}
-              primary={indicator} onPrimary={setIndicator}
-            />
+            <IndicatorsSection primary={indicator} onPrimary={setIndicator} />
             <TimelineSection year={year} onChange={setYear} />
             <DetailsSection zone={selectedZone} onPin={handlePin} pinned={pinned} />
             <CompareSection pinned={pinned} onUnpin={handleUnpin} />

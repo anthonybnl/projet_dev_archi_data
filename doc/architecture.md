@@ -88,7 +88,7 @@ Sources ouvertes          Pipeline Python            Stockage              Expos
 | `gold.logements_sociaux_arr` | `silver.logements_sociaux` | Part logements sociaux par arrondissement |
 | `gold.score_environnement` | arbres, espaces_verts, ilots, trilib | Score pondéré (arb 30%, EV 40%, IF 20%, Trilib 10%) |
 | `gold.score_mobilite` | map_velib, map_arrets, map_gares | Score accessibilité TC + Vélib par arrondissement |
-| `gold.score_reseau` | silver.mobile, qualite, fibre | Score_Final = 45%×Mobile + 30%×Qualité + 25%×Fibre |
+| `gold.score_reseau` | silver.mobile, qualite, fibre | Score_Final = 45%×Mobile + 35%×Qualité + 20%×Fibre |
 | `gold.indicateurs_education` | ecoles, colleges, population | E1 = élèves/pop 3-10 ; E2 = collèges/pop 11-17 ; NE1, NE2 |
 | `gold.indicateurs_sante` | sante_paris, population_totale | S1-S4 (médecins, infirmiers, centres, pharmacies/hab) ; NS1-NS4 |
 | `gold.score_aes` | indicateurs_education + sante | Score_AES = [(NE1+NE2)/2 + (NS1+NS2+NS3+NS4)/4] / 2 |

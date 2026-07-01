@@ -7,13 +7,9 @@ import type { IndicatorId } from '../lib/types';
 // liste des 4 indicateurs avec checkboxes + un seul "primary" qui colore la carte
 // click sur la ligne = sélectionne comme primary, click sur la checkbox = active/désactive
 export function IndicatorsSection({
-  active,
-  onToggle,
   primary,
   onPrimary,
 }: {
-  active: IndicatorId[];
-  onToggle: (id: IndicatorId) => void;
   primary: IndicatorId;
   onPrimary: (id: IndicatorId) => void;
 }) {
@@ -21,7 +17,6 @@ export function IndicatorsSection({
     <Section title="Indicateurs" icon={<Icon.Chart />}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
         {INDICATORS.map(ind => {
-          const isActive = active.includes(ind.id);
           const isPrimary = primary === ind.id;
           return (
             <div key={ind.id} onClick={() => onPrimary(ind.id)} style={{
