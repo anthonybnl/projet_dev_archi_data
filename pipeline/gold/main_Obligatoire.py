@@ -10,9 +10,9 @@ from pipeline.gold.obligatoire import dfv, filosofi, logements_sociaux
 
 def main():
     print("\n=== GOLD OBLIGATOIRE ===")
+    dfv.run()
     logements_sociaux.run()
     filosofi.run()
-    dfv.run()
     print("\nPipeline Gold Obligatoire terminé.")
 
 

@@ -1,11 +1,8 @@
 import { C } from '../lib/theme';
 import { Icon } from './Icons';
-import { INDICATORS } from '../lib/indicators';
-import type { IndicatorId } from '../lib/types';
 
 // barre du haut : logo + titre + pill de l'indicateur courant + badge sources
-export function Header({ indicator, year }: { indicator: IndicatorId; year: number }) {
-  const ind = INDICATORS.find(i => i.id === indicator)!;
+export function Header() {
 
   return (
     <header style={{

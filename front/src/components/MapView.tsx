@@ -3,7 +3,7 @@ import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { C, rampColor } from '../lib/theme';
 import { INDICATORS, fmtVal, fmtShort } from '../lib/indicators';
-import type { FeatureCollection, Feature, Polygon, MultiPolygon } from 'geojson';
+import type { FeatureCollection } from 'geojson';
 import type { IndicatorId, ZoneData, Granularity } from '../lib/types';
 
 // seuil de zoom où on bascule des arrondissements aux IRIS

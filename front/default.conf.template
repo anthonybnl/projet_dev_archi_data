@@ -1,0 +1,26 @@
+server {
+    listen 80;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # SPA : on renvoie index.html pour toute route inconnue (routage côté client React)
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Proxy vers l'API : /api/xxx est transmis tel quel à http://api:8000/api/xxx
+    # (pas de slash final sur proxy_pass => aucune réécriture du chemin)
+    location /api/ {
+        proxy_pass http://api:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # Clé d'API injectée côté serveur : jamais exposée au navigateur.
+        # ${API_KEY} est substituée au démarrage depuis la variable d'environnement.
+        proxy_set_header X-API-Key "${API_KEY}";
+    }
+}
